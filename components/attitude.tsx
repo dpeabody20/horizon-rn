@@ -1,5 +1,7 @@
 import Svg, { Circle, ClipPath, Defs, G, Line, LinearGradient, Path, Polygon, Rect, Stop, Text } from 'react-native-svg';
 
+import { useADAHRSData } from '../hooks/useADAHRS';
+
 const toRad = (deg: number): number => (deg * Math.PI) / 180;
 
 const pitch_scale = 0.015;//mess with until you get what you like
@@ -22,18 +24,19 @@ export interface AttitudeProps {
   width: number;
   height: number;
   instrument_size: number;
-  pitch: number;
-  roll: number;
-  x_accel: number;
+  //pitch: number;
+  //roll: number;
+  //x_accel: number;
   stroke_width?: number;
   top_color?: string;
   bottom_color?: string;
   horizon_color?: string;
 }
 
-export default function Attitude({width, height, instrument_size, pitch, roll, x_accel, stroke_width = 2, top_color = "#1c5bd9ff", bottom_color = "#492d0cff", horizon_color = "#4a7adbff"}: AttitudeProps) {
+export default function Attitude({width, height, instrument_size, stroke_width = 2, top_color = "#1c5bd9ff", bottom_color = "#492d0cff", horizon_color = "#4a7adbff"}: AttitudeProps) {
   
-  
+  const { pitch, roll, x_accel } = useADAHRSData();
+  //const roll = 0;
 
   //issocolese triange, however the heck you spell it.
   //returned in form of svg three point string
